@@ -6,16 +6,10 @@
   ],
   "key": {
     "C": [
-        {
-            "item": "minecraft:coal"
-        },
-        {
-            "item": "minecraft:charcoal"
-        }
+      "minecraft:coal",
+      "minecraft:charcoal"
     ],
-    "S": {
-      "item": "minecraft:stick"
-    }
+    "S": "minecraft:stick"
   },
   "result": {
     "id": "realistictorches:unlit_torch",

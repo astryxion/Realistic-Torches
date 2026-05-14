@@ -6,6 +6,8 @@
     "block.realistictorches.torch": "Torche allumé",
 
     "_comment": "ITEMS",
+    "item.realistictorches.lit_torch": "Torche allumée",
+    "item.realistictorches.unlit_torch": "Torche éteinte",
     "item.realistictorches.matchbox": "Boîte d'allumettes",
     "item.realistictorches.glowstone_crystal": "Pierre lumineuse colle"
 }

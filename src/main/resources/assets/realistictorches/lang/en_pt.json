@@ -6,6 +6,8 @@
     "block.realistictorches.torch": "Rod o' Flames",
 
     "_comment": "ITEMS",
+    "item.realistictorches.lit_torch": "Blazin' Torch",
+    "item.realistictorches.unlit_torch": "Doused Torch",
     "item.realistictorches.matchbox": "Ye Box o' Fire Sticks",
     "item.realistictorches.glowstone_crystal": "Lightgem",
     "item.realistictorches.glowstone_paste": "Glowin' Goo"

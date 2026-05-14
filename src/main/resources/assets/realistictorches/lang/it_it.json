@@ -6,6 +6,8 @@
     "block.realistictorches.torch": "Torcia",
 
     "_comment": "ITEMS",
+    "item.realistictorches.lit_torch": "Torcia accesa",
+    "item.realistictorches.unlit_torch": "Torcia spenta",
     "item.realistictorches.matchbox": "Scatola per fiammiferi",
     "item.realistictorches.glowstone_crystal": "Pietraluce Cristallo",
     "item.realistictorches.glowstone_paste": "Pietraluce Colla"

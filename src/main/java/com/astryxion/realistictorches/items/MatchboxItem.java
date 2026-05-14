@@ -5,15 +5,17 @@ import com.astryxion.realistictorches.config.ConfigHandler;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.context.UseOnContext;
 
 public class MatchboxItem extends FlintAndSteelItem {
 
 	public static final String NAME = "matchbox";
 
-	public MatchboxItem(int maxDamage) {
-		super(new Item.Properties().durability(maxDamage > 0 ? maxDamage : 0).durability(maxDamage));
+	public MatchboxItem(Properties properties, int maxDamage) {
+		super(properties.durability(maxDamage > 0 ? maxDamage : 0).durability(maxDamage));
 	}
 
 	@Override
@@ -26,19 +28,15 @@ public class MatchboxItem extends FlintAndSteelItem {
 	}
 
 	@Override
-	public boolean hasCraftingRemainingItem(ItemStack stack) {
-		return true;
-	}
-
-	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack stack) {
+	public ItemStackTemplate getCraftingRemainder(ItemInstance instance) {
+		ItemStack stack = (ItemStack) instance;
 		if (ConfigHandler.matchboxDurability.get() <= 0) {
-			return new ItemStack(this);
+			return new ItemStackTemplate(this);
 		} else if (stack.getDamageValue() + 1 > stack.getMaxDamage()) {
-			return ItemStack.EMPTY;
+			return null;
 		}
 		ItemStack newStack = new ItemStack(this);
 		newStack.setDamageValue(stack.getDamageValue() + 1);
-		return newStack;
+		return ItemStackTemplate.fromNonEmptyStack(newStack);
 	}
 }

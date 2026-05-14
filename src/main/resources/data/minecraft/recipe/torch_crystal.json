@@ -5,12 +5,8 @@
     "S"
   ],
   "key": {
-    "S": {
-      "tag": "forge:rods/wooden"
-    },
-    "G": {
-      "item": "realistictorches:glowstone_crystal"
-    }
+    "S": "minecraft:stick",
+    "G": "realistictorches:glowstone_crystal"
   },
   "result": {
     "id": "minecraft:torch",

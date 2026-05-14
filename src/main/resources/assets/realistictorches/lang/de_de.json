@@ -6,6 +6,8 @@
     "block.realistictorches.torch": "Fackel",
 
     "_comment": "ITEMS",
+    "item.realistictorches.lit_torch": "Brennende Fackel",
+    "item.realistictorches.unlit_torch": "Unentzündete Fackel",
     "item.realistictorches.matchbox": "Zündholzschachtel",
     "item.realistictorches.glowstone_crystal": "Glowstonekristall",
     "item.realistictorches.glowstone_paste": "Glowstonekleister"

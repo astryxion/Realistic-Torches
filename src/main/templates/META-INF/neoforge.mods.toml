@@ -16,7 +16,7 @@ Makes torches burn out after a configurable amount of time.
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
-versionRange="[${neo_version},)"
+versionRange="${neo_version_range}"
 ordering="AFTER"
 side="BOTH"
 

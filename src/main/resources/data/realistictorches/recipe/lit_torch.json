@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "realistictorches:unlit_torch"
-    },
-    {
-      "item": "realistictorches:matchbox"
-    }
+    "realistictorches:unlit_torch",
+    "realistictorches:matchbox"
   ],
   "result": {
     "id": "realistictorches:lit_torch"
