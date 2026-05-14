@@ -12,8 +12,8 @@ public class MatchboxItem extends FlintAndSteelItem {
 
 	public static final String NAME = "matchbox";
 
-	public MatchboxItem(int maxDamage) {
-		super(new Item.Properties().durability(maxDamage > 0 ? maxDamage : 0).durability(maxDamage));
+	public MatchboxItem(Item.Properties properties) {
+		super(properties);
 	}
 
 	@Override
@@ -25,12 +25,10 @@ public class MatchboxItem extends FlintAndSteelItem {
 		return super.useOn(context);
 	}
 
-	@Override
 	public boolean hasCraftingRemainingItem(ItemStack stack) {
 		return true;
 	}
 
-	@Override
 	public ItemStack getCraftingRemainingItem(ItemStack stack) {
 		if (ConfigHandler.matchboxDurability.get() <= 0) {
 			return new ItemStack(this);

@@ -1,6 +1,6 @@
 package com.astryxion.realistictorches.blocks;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import com.astryxion.realistictorches.config.ConfigHandler;
 import com.astryxion.realistictorches.registry.RealisticTorchesRegistry;
@@ -22,7 +22,8 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.WallTorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -31,10 +32,10 @@ public class RealisticWallTorchBlock extends RealisticTorchBlock {
 	public static final String NAME = "torch_wall";
 	public static final int TICK_RATE = 1200;
 
-	public static final DirectionProperty HORIZONTAL_FACING = HorizontalDirectionalBlock.FACING;
+	public static final EnumProperty<Direction> HORIZONTAL_FACING = HorizontalDirectionalBlock.FACING;
 
-	public RealisticWallTorchBlock() {
-		super();
+	public RealisticWallTorchBlock(Block.Properties properties) {
+		super(properties);
 		registerDefaultState(stateDefinition.any().setValue(HORIZONTAL_FACING, Direction.NORTH));
 	}
 
@@ -91,7 +92,7 @@ public class RealisticWallTorchBlock extends RealisticTorchBlock {
 	}
 	
 	@Override
-	public BlockState updateShape(BlockState state, Direction facing, BlockState otherState, LevelAccessor level, BlockPos pos, BlockPos otherPos) {
+	public BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess scheduledTickAccess, BlockPos pos, Direction facing, BlockPos otherPos, BlockState otherState, RandomSource random) {
 		return facing.getOpposite() == state.getValue(HORIZONTAL_FACING) && !state.canSurvive(level, pos) ? Blocks.AIR.defaultBlockState() : state;
 	}
 

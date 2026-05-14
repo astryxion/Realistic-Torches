@@ -1,12 +1,10 @@
 package com.astryxion.realistictorches.conditions;
 
 import com.astryxion.realistictorches.config.ConfigHandler;
-import com.astryxion.realistictorches.registry.RealisticTorchesRegistry;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
 public class DropUnlitCondition implements LootItemCondition {
 
@@ -20,8 +18,8 @@ public class DropUnlitCondition implements LootItemCondition {
 	}
 
 	@Override
-	public LootItemConditionType getType() {
-		return RealisticTorchesRegistry.DROP_UNLIT_CONDITION.get();
+	public MapCodec<? extends LootItemCondition> codec() {
+		return CODEC;
 	}
 
 	@Override

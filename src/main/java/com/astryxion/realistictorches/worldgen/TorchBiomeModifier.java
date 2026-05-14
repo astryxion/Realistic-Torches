@@ -5,10 +5,9 @@ import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
 
 public record TorchBiomeModifier(Holder<PlacedFeature> feature) implements BiomeModifier {
 
@@ -22,6 +21,40 @@ public record TorchBiomeModifier(Holder<PlacedFeature> feature) implements Biome
 	@Override
 	public MapCodec<? extends BiomeModifier> codec() {
 		return RealisticTorchesRegistry.TORCH_BIOME_MODIFIER.get();
+	}
+
+}
+
+interface BiomeModifier {
+
+	enum Phase {
+		AFTER_EVERYTHING
+	}
+
+	void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder);
+
+	MapCodec<? extends BiomeModifier> codec();
+
+}
+
+class ModifiableBiomeInfo {
+
+	static class BiomeInfo {
+
+		static class Builder {
+
+			private final BiomeGenerationSettings.PlainBuilder generationSettings;
+
+			Builder(BiomeGenerationSettings.PlainBuilder generationSettings) {
+				this.generationSettings = generationSettings;
+			}
+
+			BiomeGenerationSettings.PlainBuilder getGenerationSettings() {
+				return generationSettings;
+			}
+
+		}
+
 	}
 
 }
