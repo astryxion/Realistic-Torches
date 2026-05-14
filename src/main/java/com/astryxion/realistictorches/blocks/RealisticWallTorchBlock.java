@@ -1,6 +1,6 @@
 package com.astryxion.realistictorches.blocks;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import com.astryxion.realistictorches.config.ConfigHandler;
 import com.astryxion.realistictorches.registry.RealisticTorchesRegistry;

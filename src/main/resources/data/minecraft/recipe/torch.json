@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "S": {
-      "tag": "forge:rods/wooden"
+      "tag": "c:rods/wooden"
     },
     "C": [
       {
@@ -20,9 +20,12 @@
   "result": {
     "id": "minecraft:torch"
   },
-  "conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "forge:false"
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:true"
+      }
     }
   ]
 }
