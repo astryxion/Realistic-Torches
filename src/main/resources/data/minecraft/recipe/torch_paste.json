@@ -1,12 +1,8 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "realistictorches:lit_torch"
-    },
-    {
-      "item": "realistictorches:glowstone_paste"
-    }
+    "realistictorches:lit_torch",
+    "realistictorches:glowstone_paste"
   ],
   "result": {
     "id": "minecraft:torch"

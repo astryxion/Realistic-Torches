@@ -6,6 +6,8 @@
     "block.realistictorches.torch": "Tocha Iluminada",
 
     "_comment": "ITEMS",
+    "item.realistictorches.lit_torch": "Tocha acesa",
+    "item.realistictorches.unlit_torch": "Tocha apagada",
     "item.realistictorches.matchbox": "Caixa de Fósforo",
     "item.realistictorches.glowstone_crystal": "Cristal de Pedra Luminosa",
     "item.realistictorches.glowstone_paste": "Lodo de Pedra Luminosa"

@@ -5,12 +5,8 @@
     "SSS"
   ],
   "key": {
-    "P": {
-      "item": "minecraft:paper"
-    },
-    "S": {
-      "tag": "minecraft:wooden_slabs"
-    }
+    "P": "minecraft:paper",
+    "S": "#minecraft:wooden_slabs"
   },
   "result": {
     "id": "realistictorches:matchbox"
