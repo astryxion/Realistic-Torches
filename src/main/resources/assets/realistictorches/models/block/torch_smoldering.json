@@ -1,0 +1,6 @@
+{
+    "parent": "block/torch",
+    "textures": {
+        "torch": "realistictorches:block/torch_smoldering"
+    }
+}
