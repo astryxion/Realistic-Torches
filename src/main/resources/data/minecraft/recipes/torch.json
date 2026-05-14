@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "S": {
-      "tag": "forge:rods/wooden"
+      "item": "minecraft:stick"
     },
     "C": [
       {
@@ -18,11 +18,14 @@
     "S"
   ],
   "result": {
-    "id": "minecraft:torch"
+    "item": "minecraft:torch"
   },
-  "conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "forge:false"
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "realistictorches:disabled_recipe"
+      ]
     }
   ]
 }

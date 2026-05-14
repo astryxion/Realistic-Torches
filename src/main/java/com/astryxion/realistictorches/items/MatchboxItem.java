@@ -25,12 +25,10 @@ public class MatchboxItem extends FlintAndSteelItem {
 		return super.useOn(context);
 	}
 
-	@Override
 	public boolean hasCraftingRemainingItem(ItemStack stack) {
 		return true;
 	}
 
-	@Override
 	public ItemStack getCraftingRemainingItem(ItemStack stack) {
 		if (ConfigHandler.matchboxDurability.get() <= 0) {
 			return new ItemStack(this);
