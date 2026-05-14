@@ -6,6 +6,8 @@
     "block.realistictorches.torch": "点燃火炬",
 
     "_comment": "ITEMS",
+    "item.realistictorches.lit_torch": "点燃的火把",
+    "item.realistictorches.unlit_torch": "未点燃的火把",
     "item.realistictorches.matchbox": "火柴盒",
     "item.realistictorches.glowstone_crystal": "荧石水晶",
     "item.realistictorches.glowstone_paste": "辉光石膏"

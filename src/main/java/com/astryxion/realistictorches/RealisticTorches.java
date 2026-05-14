@@ -7,11 +7,9 @@ import com.astryxion.realistictorches.config.ConfigHandler;
 import com.astryxion.realistictorches.registry.RealisticTorchesRegistry;
 
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -32,16 +30,15 @@ public class RealisticTorches {
 		modContainer.registerConfig(ModConfig.Type.COMMON, ConfigHandler.COMMON_CONFIG);
 		ConfigHandler.loadConfig(ConfigHandler.COMMON_CONFIG, FMLPaths.CONFIGDIR.get().resolve("realistictorches-common.toml"));
 
-		if (FMLEnvironment.dist.isClient()) {
+		if (FMLEnvironment.getDist().isClient()) {
 			modEventBus.addListener(this::clientSetup);
 		}
 		
 		modEventBus.addListener(this::buildCreativeTabContents);
 
-		// TODO: reimplement features
-		//RealisticTorchesRegistry.FEATURE_REGISTRY.register(modEventBus);
-		//RealisticTorchesRegistry.CONFIGURED_FEATURE_REGISTRY.register(modEventBus);
-		//RealisticTorchesRegistry.PLACED_FEATURE_REGISTRY.register(modEventBus);
+		RealisticTorchesRegistry.FEATURE_REGISTRY.register(modEventBus);
+		RealisticTorchesRegistry.CONFIGURED_FEATURE_REGISTRY.register(modEventBus);
+		RealisticTorchesRegistry.PLACED_FEATURE_REGISTRY.register(modEventBus);
 		RealisticTorchesRegistry.BIOME_MODIFIER_SERIALIZERS.register(modEventBus);
 		RealisticTorchesRegistry.ITEM_REGISTRY.register(modEventBus);
 		RealisticTorchesRegistry.BLOCK_REGISTRY.register(modEventBus);
@@ -59,10 +56,9 @@ public class RealisticTorches {
 		}
 	}
 
-	@OnlyIn(Dist.CLIENT)
 	private void clientSetup(final FMLClientSetupEvent event) {
-		ItemBlockRenderTypes.setRenderLayer(RealisticTorchesRegistry.TORCH_BLOCK.get(), RenderType.cutout());
-		ItemBlockRenderTypes.setRenderLayer(RealisticTorchesRegistry.TORCH_WALL_BLOCK.get(), RenderType.cutout());
+		ItemBlockRenderTypes.setRenderLayer(RealisticTorchesRegistry.TORCH_BLOCK.get(), ChunkSectionLayer.CUTOUT);
+		ItemBlockRenderTypes.setRenderLayer(RealisticTorchesRegistry.TORCH_WALL_BLOCK.get(), ChunkSectionLayer.CUTOUT);
 	}
 
 }

@@ -13,7 +13,7 @@ public class LitTorchItem extends StandingAndWallBlockItem {
 	public static final String NAME = "lit_torch";
 
 	public LitTorchItem(Properties properties, Direction direction) {
-		super(RealisticTorchesRegistry.TORCH_BLOCK.get(), RealisticTorchesRegistry.TORCH_WALL_BLOCK.get(), properties, direction);
+		super(RealisticTorchesRegistry.TORCH_BLOCK.get(), RealisticTorchesRegistry.TORCH_WALL_BLOCK.get(), direction, properties);
 	}
 
 	@Override

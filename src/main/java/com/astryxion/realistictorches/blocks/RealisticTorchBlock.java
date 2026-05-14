@@ -12,7 +12,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -20,6 +21,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
@@ -41,8 +43,8 @@ public class RealisticTorchBlock extends TorchBlock {
 	public static final int SMOLDERING = 1;
 	public static final int UNLIT = 0;
 
-	public RealisticTorchBlock() {
-		super(ParticleTypes.FLAME, Block.Properties.ofFullCopy(Blocks.TORCH).lightLevel(getLightValueFromState()));
+	public RealisticTorchBlock(BlockBehaviour.Properties properties) {
+		super(ParticleTypes.FLAME, properties);
 		registerDefaultState(stateDefinition.any().setValue(LITSTATE, 0).setValue(BURNTIME, 0));
 	}
 
@@ -54,21 +56,21 @@ public class RealisticTorchBlock extends TorchBlock {
 	}
 
 	@Override
-	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (level.isClientSide()) {
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 		if (stack.getItem() == Items.FLINT_AND_STEEL || stack.getItem() == RealisticTorchesRegistry.MATCHBOX_ITEM.get() || ConfigHandler.lightTorchItems.get().contains(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString())) {
 			playLightingSound(level, pos);
 			if (!player.isCreative() && (stack.getItem() != RealisticTorchesRegistry.MATCHBOX_ITEM.get() || ConfigHandler.matchboxDurability.get() > 0)) {
-				stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+				stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
 			}
 			if (level.isRainingAt(pos)) {
 				playExtinguishSound(level, pos);
 			} else {
 				changeToLit(level, pos, state);
 			}
-			return ItemInteractionResult.SUCCESS;
+			return InteractionResult.SUCCESS;
 		}
 		return super.useItemOn(stack, state, level, pos, player, hand, hit);
 	}
@@ -162,7 +164,7 @@ public class RealisticTorchBlock extends TorchBlock {
 		level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
 	}
 
-	private static ToIntFunction<BlockState> getLightValueFromState() {
+	public static ToIntFunction<BlockState> getLightValueFromState() {
 		return (state) -> {
 			if (state.getValue(RealisticTorchBlock.LITSTATE) == RealisticTorchBlock.LIT) {
 				return 14;
